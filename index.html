@@ -31,9 +31,21 @@ header .updated{display:inline-block;margin-top:10px;font-size:13px;background:r
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 24px rgba(0,0,0,.06);padding:18px;margin-top:-44px}
 select:focus,button:focus-visible,summary:focus-visible{outline:3px solid #e8b4b4;outline-offset:1px;border-color:var(--maroon)}
 .filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.filters label{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px 2px}
+.filters .flabel{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px 2px}
 select{width:100%;font:inherit;font-size:14.5px;padding:9px 30px 9px 10px;border:1px solid #cfcac4;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;appearance:none;-webkit-appearance:none;color:var(--ink)}
 select.active{border-color:var(--maroon);background-color:var(--maroon-tint)}
+/* Multi-select filter menus */
+.ms{position:relative}
+.ms-btn{display:block;width:100%;font:inherit;font-size:14.5px;text-align:left;padding:9px 30px 9px 10px;border:1px solid #cfcac4;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-btn.active{border-color:var(--maroon);background-color:var(--maroon-tint)}
+.ms-pop{position:absolute;z-index:20;top:calc(100% + 4px);left:0;min-width:100%;width:max-content;max-width:min(420px,92vw);background:#fff;border:1px solid #cfcac4;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:6px 0}
+.ms-pop[hidden]{display:none}
+.ms-list{max-height:320px;overflow:auto}
+.ms-opt{display:flex;gap:9px;align-items:flex-start;padding:6px 12px;font-size:14px;line-height:1.35;cursor:pointer}
+.ms-opt:hover{background:#faf6f4}
+.ms-opt input{margin:2px 0 0;flex:none;width:16px;height:16px;accent-color:var(--maroon)}
+.ms-opt .cnt{color:var(--muted);margin-left:auto;padding-left:12px}
+.ms-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);margin-top:4px;padding:7px 12px 3px;font-size:12.5px;color:var(--muted)}
 
 /* Results bar */
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:22px 0 12px}
@@ -127,11 +139,11 @@ footer p{margin:0 0 8px;max-width:760px}
 <main class="wrap">
   <section class="panel" aria-label="Filters">
     <div class="filters">
-      <div><label for="f-div">Division</label><select id="f-div" data-key="div"></select></div>
-      <div><label for="f-level">Level</label><select id="f-level" data-key="level"></select></div>
-      <div><label for="f-type">Type</label><select id="f-type" data-key="type"></select></div>
-      <div><label for="f-when">Deadline</label><select id="f-when" data-key="when"></select></div>
-      <div class="f-elig"><label for="f-elig">Eligibility</label><select id="f-elig" data-key="elig"></select></div>
+      <div><span class="flabel" id="lb-div">Division</span><div class="ms" id="f-div" data-key="div" data-any="Any division"><button type="button" class="ms-btn" aria-haspopup="true" aria-expanded="false" aria-labelledby="lb-div f-div-val"><span id="f-div-val">Any division</span></button><div class="ms-pop" hidden role="group" aria-labelledby="lb-div"></div></div></div>
+      <div><span class="flabel" id="lb-level">Level</span><div class="ms" id="f-level" data-key="level" data-any="Any level"><button type="button" class="ms-btn" aria-haspopup="true" aria-expanded="false" aria-labelledby="lb-level f-level-val"><span id="f-level-val">Any level</span></button><div class="ms-pop" hidden role="group" aria-labelledby="lb-level"></div></div></div>
+      <div><span class="flabel" id="lb-type">Type</span><div class="ms" id="f-type" data-key="type" data-any="Any type"><button type="button" class="ms-btn" aria-haspopup="true" aria-expanded="false" aria-labelledby="lb-type f-type-val"><span id="f-type-val">Any type</span></button><div class="ms-pop" hidden role="group" aria-labelledby="lb-type"></div></div></div>
+      <div><span class="flabel" id="lb-when">Deadline</span><div class="ms" id="f-when" data-key="when" data-any="Any deadline"><button type="button" class="ms-btn" aria-haspopup="true" aria-expanded="false" aria-labelledby="lb-when f-when-val"><span id="f-when-val">Any deadline</span></button><div class="ms-pop" hidden role="group" aria-labelledby="lb-when"></div></div></div>
+      <div class="f-elig"><span class="flabel" id="lb-elig">Eligibility</span><div class="ms" id="f-elig" data-key="elig" data-any="Any eligibility"><button type="button" class="ms-btn" aria-haspopup="true" aria-expanded="false" aria-labelledby="lb-elig f-elig-val"><span id="f-elig-val">Any eligibility</span></button><div class="ms-pop" hidden role="group" aria-labelledby="lb-elig"></div></div></div>
     </div>
   </section>
 
@@ -271,27 +283,43 @@ function prepare(data){
 
 /* ---------- filters ---------- */
 function count(fn){ return DATA.filter(fn).length; }
-function fillSelect(id, anyLabel, opts){
-  $(id).innerHTML = `<option value="">${anyLabel}</option>` +
-    opts.filter(o => o[2] > 0).sort((a,b) => a[1].localeCompare(b[1], "en", {sensitivity:"base"})).map(o => `<option value="${esc(o[0])}">${esc(o[1])} (${o[2]})</option>`).join("");
-}
-/* Each menu lists the exact values found in the data for that field. */
-const FIELDS = [["f-level","l","Any level"],["f-div","d","Any division"],["f-type","t","Any type"],["f-when","w","Any deadline"],["f-elig","e","Any eligibility"]];
+/* Each menu lists the exact values found in the data for that field, alphabetically.
+   Students can tick several options; an entry must match ALL ticked options in that menu
+   (Kevin's rule), and every menu that has selections. */
+const MULTI = ["div", "level", "type", "when", "elig"];
+const FIELD_OF = {div:"d", level:"l", type:"t", when:"w", elig:"e"};
+const sel = k => state[k] || [];
 function buildFilters(){
-  for (const [id, f, any] of FIELDS){
-    const vals = [...new Set(DATA.flatMap(r => r[f]))];
-    fillSelect(id, any, vals.map(v => [v, v, count(r => r[f].includes(v))]));
+  for (const k of MULTI){
+    const f = FIELD_OF[k];
+    const vals = [...new Set(DATA.flatMap(r => r[f]))]
+      .map(v => [v, count(r => r[f].includes(v))]).filter(o => o[1] > 0)
+      .sort((a,b) => a[0].localeCompare(b[0], "en", {sensitivity:"base"}));
+    $("f-" + k).querySelector(".ms-pop").innerHTML =
+      `<div class="ms-list">` + vals.map(([v, n]) =>
+        `<label class="ms-opt"><input type="checkbox" value="${esc(v)}"><span>${esc(v)}</span><span class="cnt">${n}</span></label>`).join("") +
+      `</div><div class="ms-foot"><span>Shows entries matching all ticked options</span><button type="button" class="linkbtn ms-clear">Clear</button></div>`;
   }
 }
 
 function matches(r){
-  if (state.level && !r.l.includes(state.level)) return false;
-  if (state.div && !r.d.includes(state.div)) return false;
-  if (state.type && !r.t.includes(state.type)) return false;
-  if (state.when && !r.w.includes(state.when)) return false;
-  if (state.elig && !r.e.includes(state.elig)) return false;
+  for (const k of MULTI){
+    const s = sel(k), vals = r[FIELD_OF[k]];
+    if (s.length && !s.every(v => vals.includes(v))) return false;
+  }
   if (state.saved && !saved.has(r.id)) return false;
   return true;
+}
+function closeMenus(){
+  document.querySelectorAll(".ms-pop").forEach(p => {
+    p.hidden = true; p.parentElement.querySelector(".ms-btn").setAttribute("aria-expanded", "false");
+  });
+}
+function openMenu(box){
+  const pop = box.querySelector(".ms-pop");
+  pop.hidden = false; pop.style.left = ""; pop.style.right = "";
+  box.querySelector(".ms-btn").setAttribute("aria-expanded", "true");
+  if (pop.getBoundingClientRect().right > document.documentElement.clientWidth - 8){ pop.style.left = "auto"; pop.style.right = "0"; }
 }
 const byName = (a,b) => a._name.localeCompare(b._name);
 function byDeadline(a,b){
@@ -377,31 +405,39 @@ function render(){
 
 function renderChips(){
   const chips = [];
-  const label = (id, v) => { const o = [...$(id).options].find(o => o.value === v); return o ? o.textContent.replace(/\s\(\d+\)$/, "") : v; };
-  [["div","f-div"],["level","f-level"],["type","f-type"],["when","f-when"],["elig","f-elig"]].forEach(([k,id]) => { if (state[k]) chips.push([k, label(id, state[k])]); });
+  for (const k of MULTI) sel(k).forEach(v => chips.push([k, v]));
   if (state.saved) chips.push(["saved", "Saved only"]);
-  $("chips").innerHTML = chips.length ? chips.map(([k,l]) => `<button class="chip-x" data-k="${k}" aria-label="Remove filter ${esc(l)}">${esc(l)} ✕</button>`).join("") +
+  $("chips").innerHTML = chips.length ? chips.map(([k,l]) => `<button class="chip-x" data-k="${k}" data-v="${esc(l)}" aria-label="Remove filter ${esc(l)}">${esc(l)} ✕</button>`).join("") +
     (chips.length > 1 ? `<button class="linkbtn" data-k="__all">Clear all</button>` : "") : "";
 }
 
 function syncControls(){
-  document.querySelectorAll(".filters select").forEach(s => { s.value = state[s.dataset.key] || ""; s.classList.toggle("active", !!s.value); });
+  for (const k of MULTI){
+    const box = $("f-" + k), s = sel(k), btn = box.querySelector(".ms-btn");
+    box.querySelectorAll("input[type=checkbox]").forEach(c => { c.checked = s.includes(c.value); });
+    btn.classList.toggle("active", s.length > 0);
+    btn.title = s.join("; ");
+    $("f-" + k + "-val").textContent = !s.length ? box.dataset.any : s.length === 1 ? s[0] : `${s[0]} +${s.length - 1}`;
+  }
   $("savedBtn").setAttribute("aria-pressed", state.saved ? "true" : "false");
   $("savedN").textContent = `(${saved.size})`;
 }
 
 /* ---------- URL state (shareable links) ---------- */
-const KEYS = ["level","div","type","when","elig","sort","saved"];
 function writeHash(){
   const p = new URLSearchParams();
-  KEYS.forEach(k => { if (state[k]) p.set(k, state[k]); });
-  if (!userSorted) p.delete("sort");
+  MULTI.forEach(k => sel(k).forEach(v => p.append(k, v)));
+  if (userSorted && state.sort) p.set("sort", state.sort);
+  if (state.saved) p.set("saved", state.saved);
   const h = p.toString();
   history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
 }
 function readHash(){
   const p = new URLSearchParams(location.hash.slice(1));
-  state = {}; KEYS.forEach(k => { if (p.get(k)) state[k] = p.get(k); });
+  state = {};
+  MULTI.forEach(k => { const a = [...new Set(p.getAll(k).filter(Boolean))]; if (a.length) state[k] = a; });
+  if (p.get("sort")) state.sort = p.get("sort");
+  if (p.get("saved")) state.saved = p.get("saved");
   userSorted = !!state.sort;
 }
 
@@ -410,7 +446,24 @@ function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add(
 window.__clearAll = () => { state = {}; userSorted = false; render(); };
 
 function bind(){
-  document.querySelectorAll(".filters select").forEach(s => s.addEventListener("change", () => { state[s.dataset.key] = s.value; render(); }));
+  document.querySelectorAll(".ms").forEach(box => {
+    const k = box.dataset.key, btn = box.querySelector(".ms-btn"), pop = box.querySelector(".ms-pop");
+    btn.addEventListener("click", () => { const wasClosed = pop.hidden; closeMenus(); if (wasClosed) openMenu(box); });
+    pop.addEventListener("change", e => {
+      if (!e.target.matches("input[type=checkbox]")) return;
+      const s = new Set(sel(k));
+      e.target.checked ? s.add(e.target.value) : s.delete(e.target.value);
+      if (s.size) state[k] = [...s]; else delete state[k];
+      render();
+    });
+    pop.addEventListener("click", e => { if (e.target.closest(".ms-clear")){ delete state[k]; render(); } });
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".ms")) closeMenus(); });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    const open = document.querySelector(".ms-pop:not([hidden])");
+    if (open){ closeMenus(); open.parentElement.querySelector(".ms-btn").focus(); }
+  });
   $("sort").addEventListener("change", e => { state.sort = e.target.value; userSorted = true; render(); });
   $("savedBtn").addEventListener("click", () => { state.saved = state.saved ? "" : "1"; render(); });
   $("copyBtn").addEventListener("click", async () => {
@@ -418,9 +471,12 @@ function bind(){
     catch(e){ prompt("Copy this link:", location.href); }
   });
   $("chips").addEventListener("click", e => {
-    const k = e.target.closest("[data-k]")?.dataset.k; if (!k) return;
+    const b = e.target.closest("[data-k]"); if (!b) return;
+    const k = b.dataset.k;
     if (k === "__all") return window.__clearAll();
-    delete state[k]; render();
+    if (MULTI.includes(k)){ const s = sel(k).filter(v => v !== b.dataset.v); if (s.length) state[k] = s; else delete state[k]; }
+    else delete state[k];
+    render();
   });
   const toggle = tr => {
     const id = tr.dataset.id, open = !openRows.has(id);
