@@ -285,8 +285,8 @@ function prepare(data){
 /* ---------- filters ---------- */
 function count(fn){ return DATA.filter(fn).length; }
 /* Each menu lists the exact values found in the data for that field, alphabetically.
-   Students can tick several options; an entry must match ALL ticked options in that menu
-   (Kevin's rule), and every menu that has selections. */
+   Students can tick several options; an entry must match ANY ticked option in a menu (OR within a
+   menu) and every menu that has selections (AND across menus). Kevin's rule, Dec 16, 2026. */
 const MULTI = ["div", "level", "type", "when", "elig"];
 const FIELD_OF = {div:"d", level:"l", type:"t", when:"w", elig:"e"};
 /* Values kept on entries (shown in each entry's details) but not offered as filter options. */
@@ -302,14 +302,14 @@ function buildFilters(){
     $("f-" + k).querySelector(".ms-pop").innerHTML =
       `<div class="ms-list">` + vals.map(([v, n]) =>
         `<label class="ms-opt"><input type="checkbox" value="${esc(v)}"><span>${esc(v)}</span><span class="cnt">${n}</span></label>`).join("") +
-      `</div><div class="ms-foot"><span>Shows entries matching all ticked options</span><button type="button" class="linkbtn ms-clear">Clear</button></div>`;
+      `</div><div class="ms-foot"><span>Shows entries matching any ticked option</span><button type="button" class="linkbtn ms-clear">Clear</button></div>`;
   }
 }
 
 function matches(r){
   for (const k of MULTI){
     const s = sel(k), vals = r[FIELD_OF[k]];
-    if (s.length && !s.every(v => vals.includes(v))) return false;
+    if (s.length && !s.some(v => vals.includes(v))) return false;
   }
   if (state.saved && !saved.has(r.id)) return false;
   return true;
